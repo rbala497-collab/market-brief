@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* ============================================================================
+   CONTANGO UI — shared design library
+   Extracted from the Contango Energy Dashboard so every Contango tool can share
+   one look. Link it, then build with the tokens (var(--…)) and component
+   classes below — do NOT hard-code colours/sizes in app stylesheets.
+
+       <link rel="stylesheet" href="…/Contango Design System/contango-ui.css">
+
+   Theme: midnight (default). Add  <body class="theme-daylight">  for light.
+   Fonts: Hanken Grotesk (text) · IBM Plex Mono (numbers/code).
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* ---------- TOKENS ---------- */
+:root {
+  /* midnight palette (default) */
+  --bg: #0b1312;
+  --panel: #101b19;
+  --panel2: #16231f;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.12);
+  --hairline: rgba(255,255,255,0.06);
+  --ink: #eaf1ef;
+  --muted: #93a39e;
+  --faint: #5d6e69;
+  --teal: #23b89c;            /* accent */
+  --teal-700: #1ea088;        /* hover / dots */
+  --accent-text: #04130f;     /* text on a teal fill */
+  --aqua: rgba(35,184,156,0.22);
+  --aqua-50: rgba(35,184,156,0.10);
+  --up: #2ec9a6;     --up-bg: rgba(46,201,166,0.12);
+  --down: #f0735b;   --down-bg: rgba(240,115,91,0.12);
+  --gold: #e8b65a;
+  --warn: #e0a23c;   --warn-bg: rgba(224,162,60,0.14);
+  --track: rgba(255,255,255,0.05);
+  --track-active: #21322e;
+  --chip-bg: rgba(255,255,255,0.05);
+  --chip-border: rgba(255,255,255,0.10);
+  --live-bg: rgba(46,201,166,0.14);
+  --row-hover: rgba(255,255,255,0.035);
+  --tooltip-bg: #1a2825;
+  --console-bg: #0a1210;       /* terminal/log surface */
+  --shadow: 0 1px 0 rgba(255,255,255,0.02), 0 14px 30px rgba(0,0,0,0.28);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
+
+  /* radius */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-pill: 999px;
+
+  /* spacing scale (4-pt) */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 32px;
+
+  /* type */
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'JetBrains Mono', monospace;
+  --fs-xs: 11px; --fs-sm: 12.5px; --fs-md: 14px; --fs-lg: 16.5px;
+  --fs-xl: 21px; --fs-2xl: 30px;
+  --fw-reg: 400; --fw-med: 500; --fw-semi: 600; --fw-bold: 700; --fw-black: 800;
+
+  font-family: var(--font-sans);
+}
+
+body.theme-daylight {
+  --bg: #eef1f0;
+  --panel: #ffffff;
+  --panel2: #f6f8f7;
+  --border: rgba(16,40,36,0.11);
+  --border-strong: rgba(16,40,36,0.16);
+  --hairline: rgba(16,40,36,0.08);
+  --ink: #0e1a18;
+  --muted: #5b6a66;
+  --faint: #94a19d;
+  --teal: #128c79;
+  --teal-700: #0e7565;
+  --accent-text: #ffffff;
+  --aqua: rgba(18,140,121,0.20);
+  --aqua-50: rgba(18,140,121,0.08);
+  --up: #0a9b6e;   --up-bg: rgba(10,155,110,0.10);
+  --down: #d4533b; --down-bg: rgba(212,83,59,0.10);
+  --gold: #c4922a;
+  --warn: #b5651d; --warn-bg: rgba(181,101,29,0.12);
+  --track: #e7ecea;
+  --track-active: #ffffff;
+  --chip-bg: #eef2f1;
+  --chip-border: rgba(16,40,36,0.12);
+  --live-bg: rgba(18,140,121,0.10);
+  --row-hover: rgba(16,40,36,0.035);
+  --tooltip-bg: #0e1a18;
+  --console-bg: #0e1a18;
+  --shadow: 0 1px 2px rgba(16,40,36,0.04), 0 12px 26px rgba(16,40,36,0.06);
+  --shadow-sm: 0 1px 2px rgba(16,40,36,0.05);
+}
+
+/* ---------- BASE ---------- */
+.c-ui, body.c-ui {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'tnum' 1;
+}
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-sans); font-size: 13.5px; font-weight: var(--fw-semi);
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  padding: 9px 16px; cursor: pointer; transition: filter .15s ease, background .15s, border-color .15s, color .15s;
+  line-height: 1; white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: default; box-shadow: none; }
+.btn-primary {
+  background: var(--teal); color: var(--accent-text);
+  box-shadow: 0 4px 14px rgba(35,184,156,.22);
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-primary svg { width: 15px; height: 15px; }
+.btn-ghost {
+  background: var(--track); color: var(--muted); border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--teal); }
+.btn-outline {
+  background: transparent; color: var(--teal); border-color: var(--teal);
+}
+.btn-outline:hover:not(:disabled) { background: var(--teal); color: var(--accent-text); }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 34px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--track); color: var(--muted);
+  cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.icon-btn:hover { color: var(--teal); border-color: var(--teal); }
+
+/* ---------- CARDS / PANELS ---------- */
+.card, .panel {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.card { padding: var(--sp-6); border-left: 3px solid transparent; transition: border-color .25s ease, box-shadow .16s; }
+.card.is-up   { border-left-color: var(--up); }
+.card.is-down { border-left-color: var(--down); }
+.card.is-active { border-left-color: var(--teal); }
+.panel { padding: var(--sp-6); }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--sp-3); }
+.panel-title { font-size: var(--fs-lg); font-weight: var(--fw-semi); margin: 0; letter-spacing: -.01em; }
+.panel-sub { font-size: var(--fs-sm); color: var(--muted); margin: 3px 0 0; }
+
+/* ---------- INPUTS / SELECT ---------- */
+.field-label { font-size: 12px; font-weight: var(--fw-bold); color: var(--ink); letter-spacing: .01em; }
+.input, .select-wrap select {
+  font-family: var(--font-sans); font-size: var(--fs-md); font-weight: var(--fw-semi);
+  color: var(--ink); background: var(--panel2);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 12px; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select-wrap select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--aqua-50); }
+.input.mono { font-family: var(--font-mono); }
+.select-wrap { position: relative; display: inline-flex; }
+.select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 42px; min-width: 190px; cursor: pointer; }
+.select-wrap .chev {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 8px; background: var(--teal);
+  display: grid; place-items: center; pointer-events: none; color: var(--accent-text);
+}
+.select-wrap .chev svg { width: 13px; height: 13px; }
+
+/* ---------- CHIPS / BADGES / PILLS ---------- */
+.chip {
+  font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .07em;
+  color: var(--teal); background: var(--live-bg);
+  border: 1px solid var(--chip-border); border-radius: 6px; padding: 3px 8px;
+}
+.badge {
+  font-size: 10.5px; font-weight: var(--fw-bold); letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: var(--radius-pill); line-height: 1.4;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.badge .bd { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge.is-accent { background: var(--live-bg); color: var(--teal); }
+.badge.is-info   { background: var(--aqua-50); color: var(--teal); }
+.badge.is-warn   { background: var(--warn-bg);  color: var(--warn); }
+.badge.is-danger { background: var(--down-bg);  color: var(--down); }
+.status-pill {
+  font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: var(--chip-bg); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.status-pill .sd { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.status-pill.running { background: var(--live-bg); color: var(--teal); }
+.status-pill.running .sd { background: var(--teal); animation: c-pulse 1.2s infinite; }
+.status-pill.done { background: var(--live-bg); color: var(--up); } .status-pill.done .sd { background: var(--up); }
+.status-pill.error { background: var(--down-bg); color: var(--down); } .status-pill.error .sd { background: var(--down); }
+
+/* live status dot */
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px var(--live-bg); animation: c-pulse 2.2s ease-in-out infinite; }
+
+/* ---------- TABLES ---------- */
+.c-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.c-table th {
+  position: sticky; top: 0; background: var(--panel); color: var(--faint);
+  text-align: left; font-weight: var(--fw-semi); padding: 0 10px 12px; font-size: 10.5px;
+  letter-spacing: .08em; text-transform: uppercase; font-family: var(--font-mono);
+  border-bottom: 1px solid var(--border);
+}
+.c-table th.num, .c-table td.num { text-align: right; font-family: var(--font-mono); }
+.c-table td { padding: 11px 10px; border-bottom: 1px solid var(--hairline); color: var(--ink); }
+.c-table tr:last-child td { border-bottom: 0; }
+.c-table tbody tr:hover { background: var(--row-hover); }
+.chg-up { color: var(--up); } .chg-down { color: var(--down); }
+
+/* ---------- MODAL ---------- */
+.modal-back { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; }
+.modal-back.show { display: flex; }
+.modal-back .backdrop, .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.modal-card {
+  position: relative; background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); width: min(720px, 94vw); max-height: 84vh;
+  display: flex; flex-direction: column; box-shadow: 0 18px 60px rgba(0,0,0,.5); overflow: hidden;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; }
+.modal-title { margin: 0; font-size: 15px; font-weight: var(--fw-semi); color: var(--ink); }
+.modal-x { border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+.modal-x:hover { color: var(--ink); }
+
+/* ---------- TOASTS ---------- */
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  display: flex; gap: 10px; align-items: flex-start; max-width: 320px;
+  background: var(--panel); border: 1px solid var(--teal); border-left: 3px solid var(--teal);
+  border-radius: 10px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  animation: c-toast-in .35s ease-out;
+}
+.toast-h { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+.toast-b { font-size: 13px; color: var(--ink); margin-top: 2px; }
+
+/* ---------- SCROLLBARS ---------- */
+.c-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.c-scroll::-webkit-scrollbar-thumb { background: var(--track-active); border-radius: 6px; border: 2px solid var(--panel); }
+.c-scroll::-webkit-scrollbar-thumb:hover { background: var(--teal-700); }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes c-spin { to { transform: rotate(360deg); } }
+@keyframes c-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+@keyframes c-blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+@keyframes c-flash-up   { 0% { color: var(--up); }   100% { color: var(--ink); } }
+@keyframes c-flash-down { 0% { color: var(--down); } 100% { color: var(--ink); } }
+.spin { animation: c-spin .8s linear infinite; }
+
+</style>
+<style>
+
+  /* ---------- page-specific layout, built on design-system tokens ---------- */
+  html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+  body { margin: 0; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--sp-7); }
+
+  /* sticky masthead */
+  .masthead {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .masthead .wrap { display: flex; align-items: center; gap: var(--sp-4); height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 34px; height: 34px; object-fit: contain; }
+  .brand .wm { font-weight: var(--fw-black); letter-spacing: .14em; font-size: 15px; }
+  .brand .wm small { display:block; font-weight: var(--fw-semi); letter-spacing:.18em; font-size: 8.5px; color: var(--muted); margin-top:1px; }
+  .topnav { display: flex; gap: 2px; margin-left: auto; }
+  .topnav a {
+    font-size: 12.5px; font-weight: var(--fw-semi); color: var(--muted);
+    text-decoration: none; padding: 7px 11px; border-radius: var(--radius-sm); transition: color .15s, background .15s;
+  }
+  .topnav a:hover { color: var(--ink); background: var(--track); }
+  .topnav a.accent { color: var(--teal); }
+  .tools { display: flex; gap: 8px; }
+  @media (max-width: 860px){ .topnav{ display:none; } }
+
+  /* hero */
+  .hero { padding: var(--sp-7) 0 var(--sp-6); border-bottom: 1px solid var(--hairline); }
+  .eyebrow { display:flex; align-items:center; gap:10px; margin-bottom: var(--sp-4); flex-wrap: wrap; }
+  .hero h1 { font-size: var(--fs-2xl); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 var(--sp-3); font-weight: var(--fw-black); }
+  .hero .dek { font-size: var(--fs-lg); color: var(--muted); margin: 0; max-width: none; line-height: 1.5; }
+  .meta-row { display:flex; flex-wrap: wrap; gap: var(--sp-5); margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--muted); }
+  .meta-row b { color: var(--ink); font-weight: var(--fw-semi); }
+
+  /* generic section */
+  section.block { padding: var(--sp-7) 0; border-bottom: 1px solid var(--hairline); }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing:.18em; text-transform: uppercase; color: var(--teal); font-weight: var(--fw-semi); margin: 0 0 6px; }
+  .h2 { font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing:-.02em; margin: 0 0 var(--sp-2); line-height: 1.1; }
+  .h3 { font-size: var(--fs-xl); font-weight: var(--fw-bold); letter-spacing:-.01em; margin: var(--sp-6) 0 var(--sp-3); }
+  .lead { font-size: var(--fs-lg); color: var(--ink); line-height: 1.55; margin: 0 0 var(--sp-4); }
+  p.body { font-size: 15px; line-height: 1.68; color: var(--ink); margin: 0 0 var(--sp-4); max-width: none; }
+  p.body.muted { color: var(--muted); }
+  .num { font-family: var(--font-mono); }
+  strong, b { font-weight: var(--fw-bold); }
+
+  /* figure card */
+  figure.fig { margin: var(--sp-5) 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+  figure.fig .plate { background: #ffffff; padding: 14px; display:flex; justify-content:center; }
+  figure.fig .plate img { max-width: 100%; height: auto; display:block; border-radius: 4px; }
+  /* native chart canvas wrappers — fixed-height box, canvas absolutely filled
+     (prevents the Chart.js resize-feedback loop inside grid/flex parents) */
+  figure.fig .cv { position: relative; height: 320px; margin: 10px 12px 14px; }
+  figure.fig .cv.tall { height: 380px; }
+  figure.fig .cv.dual { height: 230px; }
+  figure.fig .cv > canvas { position: absolute; inset: 0; }
+  figure.fig .cv + .cv-title { border-top: 1px solid var(--hairline); padding-top: 14px; }
+  figure.fig .cv-title { font-size: 12.5px; font-weight: var(--fw-semi); color: var(--ink); padding: 14px 16px 0; }
+  /* native data tables */
+  .tbl-wrap { overflow-x: auto; }
+  .tbl-wrap .c-table { min-width: 520px; }
+  .tbl-wrap .c-table caption { caption-side: top; text-align: left; font-size: 12.5px; font-weight: var(--fw-semi); color: var(--ink); padding: var(--sp-4) var(--sp-5) 0; }
+  .c-table td.pos { color: var(--up); } .c-table td.neg { color: var(--down); }
+  .gdsr-grid { display:grid; grid-template-columns: 1.05fr 1fr; gap: 0; }
+  @media (max-width: 820px){ .gdsr-grid{ grid-template-columns: 1fr; } .gdsr-grid .cv{ border-top:1px solid var(--hairline);} }
+  figure.fig figcaption { display:flex; justify-content: space-between; gap: var(--sp-4); align-items: baseline; padding: 11px var(--sp-5); border-top: 1px solid var(--border); }
+  figure.fig figcaption .cap { font-size: 12.5px; color: var(--ink); font-weight: var(--fw-semi); }
+  figure.fig figcaption .cap .fno { color: var(--teal); font-family: var(--font-mono); font-weight: var(--fw-bold); margin-right: 7px; }
+  figure.fig figcaption .src { font-size: 11px; color: var(--faint); font-family: var(--font-mono); white-space: nowrap; }
+  .fig-2col { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  @media (max-width: 820px){ .fig-2col{ grid-template-columns: 1fr; } }
+
+  /* snapshot grid */
+  .snap-grid { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); margin-top: var(--sp-4); }
+  @media (max-width: 820px){ .snap-grid{ grid-template-columns: 1fr; } }
+  .snap-row { display:flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--hairline); gap: var(--sp-4); }
+  .snap-row:last-child { border-bottom: 0; }
+  .snap-row .lbl { font-size: 13px; color: var(--muted); }
+  .snap-row .val { font-family: var(--font-mono); font-size: 14px; font-weight: var(--fw-semi); color: var(--ink); text-align:right; white-space: nowrap; }
+  .snap-row .val .chg { font-size: 11.5px; margin-left: 8px; font-weight: var(--fw-semi); }
+
+  /* takeaway callout */
+  .takeaway { display:flex; gap: var(--sp-4); background: var(--aqua-50); border: 1px solid var(--chip-border); border-left: 3px solid var(--teal); border-radius: var(--radius); padding: var(--sp-5); margin: var(--sp-5) 0; }
+  .takeaway .tk-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing:.14em; text-transform: uppercase; color: var(--teal); font-weight: var(--fw-bold); white-space: nowrap; padding-top: 2px; }
+  .takeaway p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+
+  /* storyline cards */
+  .stories { display:grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-top: var(--sp-4); }
+  @media (max-width: 820px){ .stories{ grid-template-columns: 1fr; } }
+  .story { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-5); border-left: 3px solid var(--teal); box-shadow: var(--shadow-sm); }
+  .story h4 { margin: 8px 0 6px; font-size: 14.5px; font-weight: var(--fw-bold); line-height: 1.3; color: var(--ink); }
+  .story p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+  /* footer */
+  footer.site { padding: var(--sp-7) 0 var(--sp-7); }
+  footer.site .cols { display:flex; flex-wrap: wrap; gap: var(--sp-7); justify-content: space-between; }
+  footer.site .addr { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  footer.site .addr b { color: var(--ink); }
+  footer.site .disc { font-size: 11.5px; color: var(--faint); line-height: 1.6; max-width: none; margin-top: var(--sp-5); border-top: 1px solid var(--hairline); padding-top: var(--sp-4); }
+
+  @media print {
+    .masthead, .tools { position: static; }
+    .topnav, .tools { display: none; }
+    figure.fig { break-inside: avoid; box-shadow: none; }
+    .story, .takeaway { break-inside: avoid; }
+    section.block { padding: 18px 0; }
+  }
+
+.masthead{position:static;backdrop-filter:none;}
+body{overflow-x:hidden;}
+</style>
+</head>
+<body class="c-ui">
+
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        
+        <span class="wm">CONTANGO<small>COMMODITY MARKETING INC.</small></span>
+      </a>
+      <nav class="topnav">
+        <a href="#crude">Crude</a>
+        <a href="#diffs">Cdn Diffs</a>
+        <a href="#wcsb">WCSB Gas</a>
+        <a href="#nymex">Henry Hub</a>
+        <a href="#strip" class="accent">Forward Strip</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" id="themeBtn" title="Switch to daylight" aria-label="Toggle theme">◑</button>
+        <button class="btn btn-outline" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <a id="top"></a>
+
+  <!-- ============ HERO ============ -->
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">
+        <span class="badge is-accent"><span class="bd"></span>INTERNAL MARKET BRIEF</span>
+        <span class="status-pill">WEEK OF JUN 2 – JUN 6, 2026</span>
+      </div>
+      <h1>WTI settles nearly flat on the week as Cenovus' unplanned outage weakens the local C5 market</h1>
+      <p class="dek">Crude churned in a Hormuz-driven holding pattern while a force-majeure shock at Cenovus collapsed June condensate and reshaped the Western Canadian complex. AECO held above $1.80 on another net storage draw; Henry Hub idled near $3.22.</p>
+      <div class="meta-row">
+        <span>Published <b>June 8, 2026</b></span>
+        <span><b>Contango Commodity Marketing Inc.</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SNAPSHOT ============ -->
+  <div class="wrap">
+    <section class="block" id="snapshot">
+      <p class="kicker">At a glance</p>
+      <h2 class="h2">Weekly Snapshot</h2>
+      <p class="body muted">Settlements and balances for the week ended Friday, June 6, 2026. Differentials in USD/bbl, AECO in CAD/GJ, Henry Hub in USD/MMBtu. Deltas are week-on-week unless noted.</p>
+      <div class="snap-grid">
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Canadian Snapshot</h3><span class="chip">WCSB</span></div>
+          <div class="snap-row"><span class="lbl">WTI CMA (Jun-26)</span><span class="val">$86.67<span class="chg chg-down">flat wk</span></span></div>
+          <div class="snap-row"><span class="lbl">WCS Diff — Jun strip / spot</span><span class="val">−$15.89 / −$15.60<span class="chg chg-up">heavies firm</span></span></div>
+          <div class="snap-row"><span class="lbl">C5 (Condensate) — strip / spot</span><span class="val">+$1.81 / −$5.15<span class="chg chg-down">FM sell-off</span></span></div>
+          <div class="snap-row"><span class="lbl">MSW Sweet — strip / spot</span><span class="val">+$2.10 / −$2.50</span></div>
+          <div class="snap-row"><span class="lbl">AECO 7A daily (Fri)</span><span class="val">~$1.83<span class="chg chg-up">+ draw</span></span></div>
+          <div class="snap-row"><span class="lbl">AECO 7A (Jun-26)</span><span class="val">$1.540</span></div>
+          <div class="snap-row"><span class="lbl">USD/CAD</span><span class="val">1.3780</span></div>
+          <div class="snap-row"><span class="lbl">AESO Pool (Jun-26)</span><span class="val">$40.00</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">U.S. Snapshot</h3><span class="chip">NYMEX / EIA</span></div>
+          <div class="snap-row"><span class="lbl">WTI — Mon open → Wed high</span><span class="val">$88.50 → $97.00</span></div>
+          <div class="snap-row"><span class="lbl">EIA crude stocks</span><span class="val">−8.0 MMbbl<span class="chg chg-down">8th draw</span></span></div>
+          <div class="snap-row"><span class="lbl">SPR balance</span><span class="val">357.1 MMbbl<span class="chg chg-down">−8.0 wk</span></span></div>
+          <div class="snap-row"><span class="lbl">Cushing</span><span class="val">22.4 MMbbl<span class="chg chg-down">→ op. min</span></span></div>
+          <div class="snap-row"><span class="lbl">U.S. crude exports</span><span class="val">5.6 MMb/d<span class="chg chg-up">record</span></span></div>
+          <div class="snap-row"><span class="lbl">Henry Hub (Fri)</span><span class="val">~$3.22</span></div>
+          <div class="snap-row"><span class="lbl">U.S. working gas</span><span class="val">2,578 Bcf<span class="chg chg-up">+95 Bcf</span></span></div>
+          <div class="snap-row"><span class="lbl">China crude imports (May)</span><span class="val">6.5 MMb/d<span class="chg chg-down">decade low</span></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CRUDE — WTI ============ -->
+  <div class="wrap">
+    <section class="block" id="crude">
+      <p class="kicker">Section 01 · Crude Oil</p>
+      <h2 class="h2">WTI — Flat on the Week, Coiled on Hormuz</h2>
+      <p class="lead">WTI ended the week slightly higher, opening Monday at <strong>$88.50</strong> and climbing to a weekly high of <strong>$97.00 USD/bbl</strong> on Wednesday before surrendering most of those gains into Friday's close.</p>
+      <p class="body">Markets have remained in limbo awaiting a resolution in the Strait of Hormuz. The mid-week spike was tied to fresh Iranian missile launches at several Gulf targets and reciprocal American strikes on Iran's Qeshm Island, before reports of a potential Israel–Lebanon agreement softened prices into the back half of the week. Notably, WTI's moves this week coincided with broader weakness across equity markets, breaking what had been a near-perfect mirrored relationship over the prior month.</p>
+      <p class="body">Official Hormuz transits remain at roughly <strong>10% of pre-war volumes</strong>, and additional analysis suggests an estimated <strong>65% of outbound tankers are running dark</strong>. Vortexa estimates Gulf oil-on-water stocks have fallen from 184 million barrels in late March to ~148 million barrels, implying outflows not captured in typical counts. Empty tankers are not returning to the Gulf in volume, preventing producers from restarting shut-in capacity.</p>
+
+      <h3 class="h3">China's Import Collapse Anchors the Global Balance</h3>
+      <p class="body">Arguably the most important story for global crude balances is China's import collapse, with May imports falling to a decade-low <strong>6.7 million bpd</strong> as Chinese refining margins remain deeply negative — roughly half of pre-war levels, yet domestic mobility indicators show no commensurate demand destruction. The likeliest explanation is a large-scale draw on Chinese strategic reserves buffering domestic consumption. The decline has freed up seaborne barrels for other Asian buyers, with South Korea, Japan, and Taiwan returning imports to March levels absent Chinese competition. Iranian Light for Chinese delivery has slipped below Brent for the first time since April, adding pressure on Iran when exports are already constrained.</p>
+      <div class="fig-2col">
+        <figure class="fig">
+          <div class="cv"><canvas id="cv-china"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 1</span>Chinese onshore crude inventory</span><span class="src">Source: Kpler</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="cv"><canvas id="cv-teapot"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 2</span>Chinese teapot refining margins (−495 CNY/t)</span><span class="src">Source: Commodity Context, Bloomberg</span></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="h3">U.S. Inventories Draw for an Eighth Straight Week</h3>
+      <p class="body">The EIA confirmed a weekly crude draw of <strong>8.0 million barrels</strong> — the eighth consecutive decline — with commercial stockpiles now firmly below the five-year seasonal average. The SPR drew an additional 8.0 million barrels. While refined-product stocks rose week-over-week, a total product draw of ~11.2 million barrels continues a trend in place since the start of the conflict. Record crude exports remain the primary driver, with a draw of 5.6 million bpd this past week as global refiners hunt for non-Hormuz supply. With inventories declining rapidly, reputable sources have begun to sound the alarm: ExxonMobil's Neil Chapman warned dated Brent could reach <strong>$150–160 USD/bbl</strong> if inventories approach critically low levels, while JPMorgan and Rosenberg Research both pegged the tipping point at end of June absent Hormuz normalization.</p>
+      <figure class="fig">
+        <div class="cv tall"><canvas id="cv-crude"></canvas></div>
+        <figcaption><span class="cap"><span class="fno">Fig 3</span>Weekly U.S. ending crude stocks (ex-SPR) vs. 5-yr range — thousand bbl</span><span class="src">Source: EIA</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="cv-title">U.S. ending stocks of total gasoline (thousand bbl)</div>
+        <div class="cv dual"><canvas id="cv-gasoline"></canvas></div>
+        <div class="cv-title">U.S. ending stocks of distillate fuel oil (thousand bbl)</div>
+        <div class="cv dual"><canvas id="cv-distillate"></canvas></div>
+        <figcaption><span class="cap"><span class="fno">Fig 4</span>U.S. gasoline &amp; distillate stocks vs. 5-yr range</span><span class="src">Source: EIA</span></figcaption>
+      </figure>
+
+      <div class="takeaway">
+        <span class="tk-label">Trader<br>Takeaway</span>
+        <p>The crude tape is range-bound but asymmetrically tilted to the upside: Hormuz transits stuck near 10%, eight straight U.S. draws, Cushing nearing its operational floor, and China leaning on reserves rather than buying. A flat week masks a balance one headline away from a squeeze — credible voices now flag end-June as the tipping point absent a deal.</p>
+      </div>
+
+      <h3 class="h3">Crude Storylines</h3>
+      <div class="stories">
+        <div class="story"><span class="badge is-warn"><span class="bd"></span>GEOPOLITICAL</span><h4>Dark Tankers Mask Hormuz Activity</h4><p>With official Hormuz transits at ~10% of pre-war volumes, an estimated 65% of outbound tankers are running dark. Empty tankers are steering clear of the Gulf as Tehran's reported tolling-system ambitions reshape the world's most critical chokepoint.</p></div>
+        <div class="story"><span class="badge is-info"><span class="bd"></span>IRAN</span><h4>Iranian Crude Slips to Discount</h4><p>Iranian Light slipped to a $0.50–$1.00/bbl discount to Brent for June Chinese delivery — the first since April — as Iranian exports hit a six-year low of 260,000 bpd vs. a 2025 average of 1.67 million bpd. Margin compression is forcing teapots to cut run rates.</p></div>
+        <div class="story"><span class="badge is-info"><span class="bd"></span>SUPPLY</span><h4>Mixed Upstream Recovery Timeline</h4><p>Kuwait sees output back to 70% of pre-war within 6–8 weeks of a Hormuz reopening and refining capacity in 2–3 weeks. But ADNOC warns full transit recovery could take until mid-2027, and the IEA estimates a best case of 6–8 months from any deal struck today.</p></div>
+        <div class="story"><span class="badge is-info"><span class="bd"></span>INFRASTRUCTURE</span><h4>UAE Plans First Multi-Fuel Pipeline</h4><p>The UAE will build its first multi-fuel pipeline to keep gasoline, diesel and jet exports flowing around Hormuz, with a broader east–west line under early discussion. All planned infrastructure sits within range of Iranian missiles, though rerouted Fujairah flows have held up despite repeated drone strikes.</p></div>
+        <div class="story"><span class="badge is-warn"><span class="bd"></span>DEMAND</span><h4>China Tapping Deeper into Stockpiles</h4><p>May seaborne crude imports are estimated at a decade-low 6.5 million bpd, down from 8.1 million in April, as refiners cut runs. Commercial stocks are drawing ~1 million bpd, but the 200M+ barrel buffer built since early 2025 can sustain drawdown through mid-September.</p></div>
+        <div class="story"><span class="badge is-danger"><span class="bd"></span>U.S. SUPPLY</span><h4>Cushing Nears Operational Minimum</h4><p>Record 5.6 million bpd U.S. exports drained Cushing to 22.4 million barrels by May 29, with satellite data confirming a further 500k draw through June 2. Phillips 66 sees the ~20 million barrel operational minimum — untouched since 2015 — within reach in coming weeks.</p></div>
+        <div class="story"><span class="badge is-accent"><span class="bd"></span>OPEC+ / SPR</span><h4>SPR Loans Yield 40M-Barrel Windfall</h4><p>DOE structured ~133 million barrels of SPR releases as loans repayable with premiums of up to 24%, leaving the reserve ~40 million barrels larger than its pre-release baseline once the conflict ends. The SPR stands at 357.1 million barrels, down from ~415 million at the start of March.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CANADIAN DIFFERENTIALS ============ -->
+  <div class="wrap">
+    <section class="block" id="diffs">
+      <p class="kicker">Section 02 · Western Canada</p>
+      <h2 class="h2">Differentials — A Force-Majeure Shock to the Condensate Complex</h2>
+      <p class="lead">A significant disruption hit the week of June 2: a force-majeure declaration from <strong>Cenovus</strong> tied to electrical and power issues at its Christina Lake and Foster Creek operations after a lightning storm.</p>
+      <p class="body">Cenovus issued the FM letter Monday, indicating it may need to cut condensate purchases and heavy deliveries. Long condensate, Cenovus was forced to sell excess into an already-oversupplied June market. The effects carried into July, where condensates traded wide and heavies sat around <strong>−$12.00 USD/bbl</strong>.</p>
+
+      <h3 class="h3">June: The Condensate Sell-Off</h3>
+      <p class="body">The most notable move was the sell-off in June condensates. <strong>June C5-PCE NAM</strong> closed May near −$4.75/bbl, opened Monday around −$10.00/bbl and softened steadily, trading as low as −$11.00/bbl Thursday before a modest Friday recovery to −$10.25/bbl. C5-FSPL followed, opening near −$9.80/bbl and widening to −$10.90/bbl mid-week before settling ~−$10.20/bbl. C5-CRW saw light activity, trading −$10.30/bbl Friday. Sweets reflected the same pressure but less severely — PCE ranged −$3.10 to −$3.90/bbl, PEM weakened to −$4.50/bbl Thursday before closing ~−$4.00/bbl. Medium sours were light (LSB −$5.75, PSO ~−$6.30). Heavies actually traded inside index: WCS opened ~−$16.00/bbl Monday and improved to −$14.50/bbl by Wednesday.</p>
+      <div class="fig-2col">
+        <figure class="fig">
+          <div class="cv tall"><canvas id="cv-cond"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 5</span>June condensate sell-off (C5) — volume &amp; wtd-avg diff</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="cv tall"><canvas id="cv-wcs"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 6</span>June vs. July WCS trading — volume &amp; wtd-avg diff</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="h3">July: Naphtha Weakness Spills North, Heavies Firm</h3>
+      <p class="body">July's trade cycle began Monday with condensates extremely weak on the back of a collapsed European naphtha market and the redirection of U.S. Gulf Coast naphtha north into Canada — the arb to ship to Europe has closed, so sellers are better off moving condensate north. <strong>July C5-PCE NAM</strong> opened ~−$6.30/bbl, reached −$9.50/bbl Thursday, then recovered to ~−$7.70/bbl Friday; C5-FSPL tracked near-identically. Sweets bounced between −$2.00 and −$1.30/bbl. Among medium sours, MID opened sharply at −$6.90/bbl and tightened to −$3.80/bbl Friday while LSB improved to −$3.90/bbl — the two traded just $0.15/bbl apart versus a typical ~$1.00 gap, with MID supported by strong WCS relative to SW. Heavies outperformed June: <strong>WCS</strong> oscillated −$11.90 to −$13.00/bbl and settled near −$12.00/bbl Friday.</p>
+      <figure class="fig">
+        <div class="cv"><canvas id="cv-cogen"></canvas></div>
+        <figcaption><span class="cap"><span class="fno">Fig 7</span>Cold Lake / in-situ cogeneration output — units offline post-FM</span><span class="src">Source: Dispatcho (representative)</span></figcaption>
+      </figure>
+
+      <div class="takeaway">
+        <span class="tk-label">Trader<br>Takeaway</span>
+        <p>The Cenovus FM is a condensate story, not a heavy story — June C5 dislocated ~$5–6/bbl while WCS firmed inside index. With European naphtha collapsed and the trans-Atlantic arb shut, condensate length is being forced north; expect continued C5 weakness into July. The LSB/MID compression to $0.15/bbl flags refiners favouring medium sours on WCS strength — a relative-value setup worth watching.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ WCSB GAS ============ -->
+  <div class="wrap">
+    <section class="block" id="wcsb">
+      <p class="kicker">Section 03 · Natural Gas — WCSB</p>
+      <h2 class="h2">AECO — Range-Bound, Supported by Another Storage Draw</h2>
+      <p class="lead">The AECO daily index traded within a ~$0.20 CAD/GJ range last week, barely topping $2 on Thursday before settling at ~<strong>$1.83/GJ</strong> Friday.</p>
+      <p class="body">NGTL field receipts began to recover early in the week, gaining back ~1.4 Bcf/d, but plummeted again on June 1 to ~<strong>12.2 Bcf/d</strong>. The Westcoast pipeline ran an outage on the Alberta East leg that drove zero flow into Alberta at Gordondale (previously ~0.25 Bcf/d), with the outage expected to end tomorrow. Roughly 0.8 Bcf/d of AB field receipts remain offline for planned turnarounds on NGTL's system. NGTL linepack swung back and forth and ran ~1 Bcf/d short of target Thursday, prompting NGTL to change the line tolerance and spiking daily prices to settle at <strong>$2.01 CAD/GJ</strong>. Willow Valley deliveries were consistent near ~200 mmcf/d early, jumping to ~600 mmcf/d for one day Thursday; West Gate stayed volatile between 1.6 and 2.3 Bcf/d. Small storage withdrawals continued sporadically as reduced receipts and incremental deliveries balanced the system.</p>
+      <p class="body">Local temperatures are expected to return to average this week after heavy rain and cooler weather reduced an elevated wildfire risk across central and southern Alberta. On the longer-term demand side, LNG Canada advanced its Phase 2 expansion with Fluor receiving a limited notice to proceed — underscoring continued growth in North American LNG export capacity.</p>
+
+      <figure class="fig">
+        <div class="gdsr-grid">
+          <div class="tbl-wrap">
+            <table class="c-table">
+              <caption>Current balance @ Jun 6, 2026 &nbsp;·&nbsp; MMcf unless noted</caption>
+              <thead><tr><th>Measure</th><th class="num">Balance</th><th class="num">Δ DoD</th></tr></thead>
+              <tbody>
+                <tr><td>Storage</td><td class="num">351,744</td><td class="num pos">+763</td></tr>
+                <tr><td>Total net storage</td><td class="num">763</td><td class="num pos">+329</td></tr>
+                <tr><td>NGTL field receipts</td><td class="num">13,100</td><td class="num pos">+112</td></tr>
+                <tr><td>Alberta–B.C. BDR</td><td class="num">1,931</td><td class="num pos">+52</td></tr>
+                <tr><td>Empress border</td><td class="num">4,301</td><td class="num pos">+6</td></tr>
+                <tr><td>Gordondale border</td><td class="num">−82</td><td class="num neg">−82</td></tr>
+                <tr><td>Intraprovincial</td><td class="num">5,266</td><td class="num pos">+60</td></tr>
+                <tr><td>End-of-day linepack</td><td class="num">20,703</td><td class="num pos">+278</td></tr>
+                <tr><td>Linepack target</td><td class="num">20,659</td><td class="num">0</td></tr>
+                <tr><td>Total NGTL deliveries</td><td class="num">13,375</td><td class="num pos">+221</td></tr>
+                <tr><td>Total NGTL receipts</td><td class="num">13,328</td><td class="num neg">−67</td></tr>
+                <tr><td>Willow Valley interconnect</td><td class="num">194</td><td class="num neg">−10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="cv-title">Storage (MMcf) — 2026 vs. 2025 &amp; 5-yr range</div>
+            <div class="cv" style="height:300px;"><canvas id="cv-gdsr-storage"></canvas></div>
+          </div>
+        </div>
+        <figcaption><span class="cap"><span class="fno">Fig 8</span>GDSR daily summary — storage balance @ Jun 6, 2026</span><span class="src">Source: Contango</span></figcaption>
+      </figure>
+      <div class="fig-2col">
+        <figure class="fig">
+          <div class="cv"><canvas id="cv-ngtl"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 9</span>NGTL field receipts (MMcf/d) — ~0.8 Bcf/d below last year</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="cv"><canvas id="cv-netstorage"></canvas></div>
+          <figcaption><span class="cap"><span class="fno">Fig 10</span>Total net storage (MMcf/d) — another net draw</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+      </div>
+      <figure class="fig">
+        <div class="cv"><canvas id="cv-willow"></canvas></div>
+        <figcaption><span class="cap"><span class="fno">Fig 11</span>Willow Valley interconnect (MMcf/d) — back up to ~400</span><span class="src">Source: Contango</span></figcaption>
+      </figure>
+
+      <h3 class="h3">WCSB Storylines</h3>
+      <div class="stories">
+        <div class="story"><span class="badge is-accent"><span class="bd"></span>EXPORT DEMAND</span><h4>South Korea Targets Canadian Supply</h4><p>South Korea is looking to diversify energy supply via Canada, exploring a more-than-threefold increase in Canadian crude imports to up to 16 million barrels this year, while targeting 3.4 MT of LNG imports from Canada.</p></div>
+        <div class="story"><span class="badge is-accent"><span class="bd"></span>CANADIAN LNG</span><h4>Fluor Advances LNG Canada Phase 2</h4><p>Fluor's JV with JGC received a limited notice to proceed for the proposed Phase 2 expansion at Kitimat, B.C., allowing early planning ahead of a potential FID. Phase 2 would double LNG Canada's production capacity if approved.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ NYMEX HENRY HUB ============ -->
+  <div class="wrap">
+    <section class="block" id="nymex">
+      <p class="kicker">Section 04 · Natural Gas — U.S.</p>
+      <h2 class="h2">Henry Hub — Steady Near $3.22 on Summer Heat</h2>
+      <p class="lead">Henry Hub was quiet, trading within a 17-cent USD/MMBtu range and settling at ~<strong>$3.22</strong> after a week of hot weather across most of the U.S.</p>
+      <p class="body">The EIA reported a <strong>95 Bcf</strong> storage injection, lifting inventories to <strong>2,578 Bcf</strong> — 138 Bcf above the five-year average but 3 Bcf below last year. U.S. LNG exports declined to 10.2 million tonnes in May on planned maintenance at major facilities including Freeport, Cameron, and Sabine Pass, reducing feedgas demand. Warmer weather is expected to continue across most Central and Eastern U.S. states this week. Despite lower overall LNG exports, shipments to Asia rose to a one-year high as stronger Asian prices pulled cargoes away from Europe; Europe remained the largest destination, though its share slipped from April.</p>
+      <figure class="fig">
+        <div class="cv tall"><canvas id="cv-eia"></canvas></div>
+        <figcaption><span class="cap"><span class="fno">Fig 12</span>U.S. working gas in storage (Bcf) vs. 5-yr average</span><span class="src">Source: EIA</span></figcaption>
+      </figure>
+
+      <h3 class="h3">Henry Hub Storylines</h3>
+      <div class="stories">
+        <div class="story"><span class="badge is-info"><span class="bd"></span>U.S. LNG</span><h4>LNG Maintenance Reduces Exports</h4><p>U.S. LNG exports fell to 10.2 MT in May as seasonal maintenance cut output at Freeport, Cameron, Sabine Pass and Golden Pass. Asia-bound shipments still rose to a one-year high on premium Asian pricing, while Europe took the largest share.</p></div>
+        <div class="story"><span class="badge is-info"><span class="bd"></span>CHINA</span><h4>China LNG Imports Rebound</h4><p>China's LNG imports recovered in May as buyers stocked ahead of summer demand. Reduced Qatari deliveries were offset by Canada, Malaysia, Oman and Russia — and stronger Chinese demand could tighten competition with Europe for cargoes.</p></div>
+        <div class="story"><span class="badge is-accent"><span class="bd"></span>STORAGE</span><h4>Storage Build Leaves Stocks Stable</h4><p>U.S. working gas rose 95 Bcf for the week ended May 29 to 2,578 Bcf — slightly below last year but above the five-year average and within the historical range.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FORWARD STRIP ============ -->
+  <div class="wrap">
+    <section class="block" id="strip">
+      <p class="kicker">Reference · Pricing</p>
+      <h2 class="h2">Forward Strip &amp; Rolling Price Detail</h2>
+      <p class="body muted">Rolling three-month pricing and forward-strip evolution as of the June 6 file. WTI CMA and Henry Hub Bal-26 tables track strip values by available trade date.</p>
+      <figure class="fig">
+        <div class="tbl-wrap">
+          <table class="c-table">
+            <caption>Rolling 3-month price detail</caption>
+            <thead><tr>
+              <th>Month</th><th class="num">FX</th><th class="num">WTI CMA</th>
+              <th class="num">WCS Diff</th><th class="num">WCS Spot</th>
+              <th class="num">C5 Diff</th><th class="num">C5 Spot</th>
+              <th class="num">MSW Diff</th><th class="num">MSW Spot</th>
+              <th class="num">AECO 7A</th><th class="num">AECO 5A</th><th class="num">NYMEX NG</th><th class="num">AESO Pool</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>Apr-26</td><td class="num">1.3747</td><td class="num">98.06</td><td class="num">−12.63</td><td class="num">—</td><td class="num">−2.33</td><td class="num">—</td><td class="num">−3.43</td><td class="num">—</td><td class="num">1.651</td><td class="num">1.267</td><td class="num">3.095</td><td class="num">27.61</td></tr>
+              <tr><td>May-26</td><td class="num">1.3785</td><td class="num">98.51</td><td class="num">−15.48</td><td class="num">−27.00</td><td class="num">7.99</td><td class="num">−17.00</td><td class="num">9.20</td><td class="num">−15.25</td><td class="num">1.098</td><td class="num">1.515</td><td class="num">2.559</td><td class="num">45.87</td></tr>
+              <tr><td>Jun-26</td><td class="num">1.3780</td><td class="num">86.67</td><td class="num">−15.89</td><td class="num">−15.60</td><td class="num">1.81</td><td class="num">−5.15</td><td class="num">2.10</td><td class="num">−2.50</td><td class="num">1.540</td><td class="num">—</td><td class="num">3.040</td><td class="num">40.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption><span class="cap"><span class="fno">Tbl 1</span>Rolling 3-month price detail (Apr–Jun 26) · diffs USD/bbl, AECO CAD/GJ, AESO CAD/MWh</span><span class="src">Source: Contango</span></figcaption>
+      </figure>
+      <div class="fig-2col">
+        <figure class="fig">
+          <div class="tbl-wrap">
+            <table class="c-table">
+              <caption>WTI CMA Bal-26 strip evolution (USD/bbl)</caption>
+              <thead><tr><th>Strip date</th><th class="num">'26-05</th><th class="num">'26-06</th><th class="num">'26-07</th><th class="num">'26-08</th><th class="num">'26-09</th><th class="num">'26-10</th><th class="num">'26-11</th><th class="num">'26-12</th><th class="num">Avg</th></tr></thead>
+              <tbody>
+                <tr><td>May 29</td><td class="num">98.51</td><td class="num">86.67</td><td class="num">84.60</td><td class="num">82.55</td><td class="num">80.73</td><td class="num">79.20</td><td class="num">77.91</td><td class="num">76.82</td><td class="num">83.37</td></tr>
+                <tr><td>May 28</td><td class="num">98.59</td><td class="num">88.20</td><td class="num">86.10</td><td class="num">84.07</td><td class="num">82.20</td><td class="num">80.58</td><td class="num">79.17</td><td class="num">77.97</td><td class="num">84.61</td></tr>
+                <tr><td>May 27</td><td class="num">98.57</td><td class="num">87.78</td><td class="num">85.19</td><td class="num">82.85</td><td class="num">80.79</td><td class="num">79.09</td><td class="num">77.65</td><td class="num">76.48</td><td class="num">83.55</td></tr>
+                <tr><td>May 26</td><td class="num">99.49</td><td class="num">92.73</td><td class="num">89.33</td><td class="num">86.18</td><td class="num">83.47</td><td class="num">81.28</td><td class="num">79.50</td><td class="num">78.06</td><td class="num">86.26</td></tr>
+                <tr><td>May 22</td><td class="num">99.89</td><td class="num">95.43</td><td class="num">91.92</td><td class="num">88.50</td><td class="num">85.42</td><td class="num">82.90</td><td class="num">80.84</td><td class="num">79.17</td><td class="num">88.01</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><span class="cap"><span class="fno">Tbl 2</span>WTI CMA Bal-26 strip evolution</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="tbl-wrap">
+            <table class="c-table">
+              <caption>Henry Hub Bal-26 strip evolution (USD/MMBtu)</caption>
+              <thead><tr><th>Strip date</th><th class="num">'26-06</th><th class="num">'26-07</th><th class="num">'26-08</th><th class="num">'26-09</th><th class="num">'26-10</th><th class="num">'26-11</th><th class="num">'26-12</th><th class="num">Avg</th></tr></thead>
+              <tbody>
+                <tr><td>May 29</td><td class="num">3.04</td><td class="num">3.29</td><td class="num">3.32</td><td class="num">3.28</td><td class="num">3.33</td><td class="num">3.54</td><td class="num">4.13</td><td class="num">3.42</td></tr>
+                <tr><td>May 28</td><td class="num">3.04</td><td class="num">3.29</td><td class="num">3.31</td><td class="num">3.27</td><td class="num">3.31</td><td class="num">3.50</td><td class="num">4.07</td><td class="num">3.40</td></tr>
+                <tr><td>May 27</td><td class="num">3.04</td><td class="num">3.10</td><td class="num">3.12</td><td class="num">3.08</td><td class="num">3.12</td><td class="num">3.34</td><td class="num">3.94</td><td class="num">3.25</td></tr>
+                <tr><td>May 26</td><td class="num">2.89</td><td class="num">3.01</td><td class="num">3.03</td><td class="num">3.00</td><td class="num">3.05</td><td class="num">3.29</td><td class="num">3.94</td><td class="num">3.17</td></tr>
+                <tr><td>May 22</td><td class="num">2.91</td><td class="num">3.02</td><td class="num">3.01</td><td class="num">3.01</td><td class="num">3.07</td><td class="num">3.32</td><td class="num">3.97</td><td class="num">3.19</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><span class="cap"><span class="fno">Tbl 3</span>Henry Hub Bal-26 strip evolution</span><span class="src">Source: Contango</span></figcaption>
+        </figure>
+      </div>
+      <figure class="fig" style="max-width:440px;">
+        <div class="tbl-wrap">
+          <table class="c-table" style="min-width:0;">
+            <caption>AECO 7A forward curve (CAD/GJ)</caption>
+            <thead><tr><th>Period</th><th class="num">Price</th><th class="num">Δ</th><th class="num">Δ%</th></tr></thead>
+            <tbody>
+              <tr><td>Q1-26</td><td class="num">2.360</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Q2-26</td><td class="num">1.429</td><td class="num pos">0.00</td><td class="num pos">0.1%</td></tr>
+              <tr><td>Q3-26</td><td class="num">1.834</td><td class="num pos">0.11</td><td class="num pos">6.3%</td></tr>
+              <tr><td>Q4-26</td><td class="num">2.411</td><td class="num pos">0.10</td><td class="num pos">4.4%</td></tr>
+              <tr><td>Gasyear-26</td><td class="num">2.041</td><td class="num pos">0.04</td><td class="num pos">1.8%</td></tr>
+              <tr><td>Bal Gasyear-26</td><td class="num">1.697</td><td class="num pos">0.07</td><td class="num pos">4.4%</td></tr>
+              <tr><td>Summer-26</td><td class="num">1.690</td><td class="num pos">0.06</td><td class="num pos">3.7%</td></tr>
+              <tr><td>Winter-26/27</td><td class="num">2.709</td><td class="num pos">0.11</td><td class="num pos">4.1%</td></tr>
+              <tr><td>Cal-27</td><td class="num">2.350</td><td class="num pos">0.06</td><td class="num pos">2.7%</td></tr>
+              <tr><td>Gasyear-27</td><td class="num">2.316</td><td class="num pos">0.07</td><td class="num pos">3.3%</td></tr>
+              <tr><td>Summer-27</td><td class="num">2.035</td><td class="num pos">0.05</td><td class="num pos">2.5%</td></tr>
+              <tr><td>Winter-27/28</td><td class="num">2.888</td><td class="num pos">0.03</td><td class="num pos">1.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption><span class="cap"><span class="fno">Tbl 4</span>AECO 7A forward curve</span><span class="src">Source: Contango</span></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="wrap">
+    <footer class="site">
+      <div class="cols">
+        <div class="addr">
+          <b>Contango Commodity Marketing Inc.</b><br>
+          Unit 201 – 805 1st Street SW<br>
+          Calgary, Alberta&nbsp; T2P 1N1<br>
+          info@contangomarketing.ca
+        </div>
+      </div>
+      <p class="disc">Prices, balances, and forward strips are sourced from Contango Commodity Marketing Inc., the EIA, Kpler, Vortexa, Bloomberg, Commodity Context, and Dispatcho. While care is taken to ensure accuracy, figures are indicative and subject to revision. This internal brief is provided for information only and does not constitute trading, hedging, or investment advice.</p>
+    </footer>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+/* ============================================================================
+   CONTANGO MARKET BRIEF — native charts (Chart.js v4)
+   All series live in DATA below. Charts are styled to the Contango design
+   system and read on both midnight + daylight themes (theme-agnostic palette).
+
+   FIDELITY NOTE
+   • EXACT data (from the source tables): crudeStocks, gasoline, distillate,
+     and the four pricing/strip tables (rendered as HTML, see index.html).
+   • DIGITIZED from the source figures (edit to taste / drop in real series):
+     chinaInv, teapot, wcs, condensate, dispatcho, gdsrStorage, ngtl,
+     netStorage, willow, eiaGas.
+   ============================================================================ */
+
+/* ---------- brand palette (works on light + dark) ---------- */
+const C = {
+  grid:  'rgba(127,140,135,0.16)',
+  axis:  'rgba(127,140,135,0.35)',
+  tick:  '#8b9a95',
+  teal:  '#23b89c',
+  tealSoft: 'rgba(35,184,156,0.14)',
+  pink:  '#d56aa8',
+  gold:  '#cda23c',
+  coral: '#f0735b',
+  coralSoft: 'rgba(240,115,91,0.14)',
+  slate: '#8893a0',
+  gray:  'rgba(140,150,146,0.55)',
+  band:  'rgba(127,140,135,0.13)',
+};
+
+/* ---------- deterministic shape helpers (no Math.random → stable) ---------- */
+function _lerp(a, b, t) { return a + (b - a) * t; }
+function _noise(i, seed) { const x = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return (x - Math.floor(x)) - 0.5; }
+// anchors: [[frac0..1, value], ...]  → n interpolated points + subtle deterministic noise
+function gen(anchors, n, amp, seed) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const f = n === 1 ? 0 : i / (n - 1);
+    let v = anchors[anchors.length - 1][1];
+    for (let j = 0; j < anchors.length - 1; j++) {
+      if (f >= anchors[j][0] && f <= anchors[j + 1][0]) {
+        const t = (f - anchors[j][0]) / (anchors[j + 1][0] - anchors[j][0]);
+        v = _lerp(anchors[j][1], anchors[j + 1][1], t); break;
+      }
+    }
+    out.push(Math.round((v + _noise(i, seed) * amp) * 100) / 100);
+  }
+  return out;
+}
+function monthLbls(n) {
+  const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return Array.from({ length: n }, (_, i) => m[Math.round((i / (n - 1)) * 11)]);
+}
+// keep only first `keep` points, pad rest with null (for current-year partial lines)
+function partial(arr, keep) { return arr.map((v, i) => (i < keep ? v : null)); }
+
+/* ============================ DATA ============================ */
+const DATA = {};
+
+/* --- EXACT: EIA weekly U.S. stocks (thousand bbl), wk ending 3/13–5/29 --- */
+DATA.stockDates = ['3/13', '3/20', '3/27', '4/3', '4/10', '4/17', '4/24', '5/1', '5/8', '5/15', '5/22', '5/29'];
+DATA.crudeStocks = {
+  current: [449259, 456185, 461636, 464717, 463804, 465729, 459495, 457182, 452876, 445013, 441686, 433712],
+  avg:     [444495, 444103, 443712, 445481, 448788.75, 444107.5, 444159, 443316, 446412, 447611.75, 442505.25, 441592.75],
+  lower:   [415907, 413399, 409950, 412371, 421753, 413733, 414424, 415727, 424214, 420820, 419801, 414733],
+  upper:   [480063, 481180, 473691, 469952, 470549, 465968, 460914, 459633, 462584, 467624, 455168, 459657],
+  oneyr:   [436968, 433627, 439792, 442345, 442860, 443104, 440408, 438376, 441830, 443158, 440363, 436059],
+};
+DATA.gasoline = {
+  current: [244040, 241447, 240861, 239272, 232944, 228374, 222299, 219795, 215711, 214163, 211591, 214955],
+  avg:     [237083.75, 234710.25, 232728.75, 230967.5, 229195, 228052, 226142, 226295.75, 224288, 222715.75, 221977.25, 223578],
+  lower:   [229598, 226694, 222575, 222245, 223544, 221136, 222878, 219711, 218330, 216277, 216070, 218815],
+  upper:   [240991, 239128, 238828, 236787, 234019, 232378, 230805, 228575, 227767, 226822, 228844, 230946],
+  oneyr:   [240574, 239128, 237577, 235977, 234019, 229543, 225540, 225728, 224706, 225522, 223081, 228300],
+};
+DATA.distillate = {
+  current: [116904, 119936, 117825, 114681, 111559, 108132, 103638, 102344, 102534, 102906, 100799, 102301],
+  avg:     [116806.5, 115059, 115227, 114040.5, 112010.75, 111071.25, 110616, 109595.75, 107525, 108093.25, 108822.25, 110793],
+  lower:   [114206, 112135, 113051, 111082, 109231, 106878, 107286, 104942, 103553, 104132, 103408, 106392],
+  upper:   [119715, 117337, 116683, 117728, 114968, 116582, 115850, 116410, 116365, 116744, 119288, 122485],
+  oneyr:   [114783, 114362, 114626, 111082, 109231, 106878, 107815, 106708, 103553, 104132, 103408, 107638],
+};
+
+/* --- DIGITIZED: combo trade-day series (5/1 → 6/5), July starts at idx 12 --- */
+DATA.tradeDays = ['5/1', '5/4', '5/5', '5/6', '5/7', '5/8', '5/11', '5/12', '5/13', '5/14', '5/21', '5/27', '6/1', '6/2', '6/3', '6/4', '6/5'];
+DATA.wcsSplit = 12;
+DATA.wcs = {
+  oxVol:    [620, 980, 1010, 740, 560, 470, 430, 360, 300, 270, 150, 30, 470, 540, 430, 470, 230],
+  modVol:   [70, 0, 0, 60, 220, 240, 0, 80, 0, 0, 0, 0, 0, 480, 0, 0, 0],
+  price:    [-16.51, -16.30, -16.04, -15.80, -15.55, -15.34, -15.70, -15.90, -15.94, -15.85, -15.70, -15.60, -11.98, -12.10, -12.04, -12.20, -12.04],
+};
+DATA.condSplit = 12;
+DATA.cond = {
+  oxVol:    [62, 45, 25, 16, 5, 32, 20, 45, 33, 32, 15, 1, 15, 5, 5, 0, 2],
+  modVol:   [8, 0, 26, 35, 32, 34, 0, 27, 26, 10, 3, 0, 0, 46, 0, 0, 0],
+  price:    [2.88, 2.70, 2.57, 1.95, 1.50, 1.36, 1.45, 1.55, 0.40, -1.40, -3.25, -4.75, -6.30, -9.83, -9.20, -10.50, -10.25],
+};
+
+/* --- DIGITIZED: line shapes --- */
+DATA.chinaInv = gen([[0, 1222], [0.06, 1212], [0.14, 1200], [0.35, 1218], [0.55, 1232], [0.78, 1250], [0.9, 1244], [1, 1233]], 22, 2.2, 3);
+DATA.chinaLbls = monthLbls(22).map((m, i, a) => (i / (a.length - 1) <= 0.42 ? m : (i / (a.length - 1) <= 0.65 ? m : m))); // Jan..May span
+DATA.chinaX = ['Jan', '', '', '', 'Feb', '', '', '', 'Mar', '', '', '', 'Apr', '', '', '', 'May', '', '', '', '', ''];
+
+DATA.teapot = gen([[0, 340], [0.2, 410], [0.4, 300], [0.6, 360], [0.74, 250], [0.84, 60], [0.9, -180], [0.95, -560], [1, -495]], 30, 28, 7);
+DATA.teapotX = ['2022', '', '', '', '', '2023', '', '', '', '', '2024', '', '', '', '', '2025', '', '', '', '', '2026', '', '', '', '', '', '', '', '', ''];
+
+/* --- DIGITIZED: NGTL / storage family (Jan→Dec 2026, current to ~Jun) --- */
+const N = 26; // ~biweekly
+DATA.yrLbls = monthLbls(N);
+DATA.ngtl = {
+  upper:   gen([[0, 14200], [0.2, 14900], [0.4, 14200], [0.5, 14600], [0.65, 13900], [0.85, 14600], [1, 14900]], N, 120, 11),
+  lower:   gen([[0, 11800], [0.12, 10700], [0.4, 12400], [0.5, 13000], [0.7, 12200], [0.9, 13200], [1, 11300]], N, 180, 13),
+  y2025:   gen([[0, 14000], [0.25, 13700], [0.45, 13900], [0.6, 13300], [0.8, 14000], [1, 13900]], N, 150, 17),
+  y2026:   partial(gen([[0, 14400], [0.12, 14600], [0.28, 14200], [0.4, 13500], [0.46, 12700], [0.5, 13100]], N, 130, 23), 13),
+};
+DATA.netStorage = {
+  upper:   gen([[0, -700], [0.18, 1600], [0.4, 2100], [0.6, 1700], [0.82, 1300], [1, -300]], N, 180, 31),
+  lower:   gen([[0, -3800], [0.18, -2200], [0.4, 200], [0.6, 400], [0.82, -1200], [1, -3600]], N, 260, 37),
+  y2025:   gen([[0, -2400], [0.2, -800], [0.45, 1300], [0.6, 1000], [0.82, 0], [1, -2600]], N, 280, 41),
+  y2026:   partial(gen([[0, -3500], [0.16, -1500], [0.35, -300], [0.46, 200], [0.5, 763]], N, 300, 43), 13),
+};
+DATA.willow = {
+  y2026:   partial(gen([[0, 150], [0.08, 330], [0.16, 90], [0.24, 420], [0.3, 200], [0.36, 580], [0.42, 120], [0.46, 240], [0.5, 194]], N, 90, 53), 13),
+  upper:   gen([[0, 5], [0.5, 10], [0.66, 250], [0.72, 90], [0.8, 60], [0.9, 180], [1, 70]], N, 40, 59),
+};
+DATA.gdsrStorage = {
+  upper:   gen([[0, 425000], [0.16, 320000], [0.3, 315000], [0.5, 360000], [0.72, 470000], [0.85, 485000], [1, 430000]], N, 3000, 61),
+  lower:   gen([[0, 230000], [0.2, 175000], [0.35, 200000], [0.6, 270000], [0.8, 320000], [0.9, 310000], [1, 235000]], N, 3500, 67),
+  y2025:   gen([[0, 370000], [0.18, 300000], [0.4, 330000], [0.6, 390000], [0.8, 430000], [1, 410000]], N, 3000, 71),
+  y2026:   partial(gen([[0, 405000], [0.16, 310000], [0.3, 315000], [0.42, 340000], [0.5, 351744]], N, 2800, 73), 13),
+};
+
+/* --- DIGITIZED: EIA working gas (Bcf), monthly May-24 → May-26 --- */
+DATA.eiaLbls = ['May-24', '', '', 'Aug-24', '', '', 'Nov-24', '', '', 'Feb-25', '', '', 'May-25', '', '', 'Aug-25', '', '', 'Nov-25', '', '', 'Feb-26', '', '', 'May-26'];
+DATA.eia = {
+  cur: gen([[0, 2780], [0.12, 3200], [0.25, 3950], [0.37, 2600], [0.46, 1700], [0.5, 1900], [0.62, 3100], [0.75, 3900], [0.87, 2050], [0.95, 2300], [1, 2578]], 25, 35, 81),
+  avg: gen([[0, 2500], [0.12, 3050], [0.25, 3700], [0.37, 2500], [0.46, 1750], [0.5, 1850], [0.62, 2950], [0.75, 3650], [0.87, 2100], [0.95, 2250], [1, 2440]], 25, 30, 83),
+};
+
+/* --- DIGITIZED: Dispatcho cogen proxy (MW), 4/30 → 6/5 --- */
+DATA.cogenLbls = ['Apr 30', '', '', 'May 8', '', '', 'May 16', '', '', 'May 24', '', '', 'Jun 1', '', 'Jun 5'];
+DATA.cogen = gen([[0, 188], [0.3, 182], [0.55, 190], [0.72, 176], [0.8, 172], [0.86, 150], [0.9, 120], [0.95, 98], [1, 98]], 30, 6, 91);
+
+/* ============================ ENGINE ============================ */
+Chart.defaults.animation = false;
+Chart.defaults.devicePixelRatio = 1;
+Chart.defaults.font.family = "'Hanken Grotesk', system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = C.tick;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 14;
+Chart.defaults.plugins.legend.position = 'bottom';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.elements.point.radius = 0;
+Chart.defaults.elements.line.borderWidth = 2;
+
+const MONO = "'IBM Plex Mono', monospace";
+const _charts = {};
+
+function axis(opts = {}) {
+  return Object.assign({
+    grid: { color: C.grid, drawTicks: false },
+    border: { color: C.axis },
+    ticks: { color: C.tick, font: { family: MONO, size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 7, padding: 6 },
+  }, opts);
+}
+function tooltip() {
+  return { backgroundColor: '#16231f', titleColor: '#eaf1ef', bodyColor: '#cdd8d4', borderColor: 'rgba(35,184,156,0.4)', borderWidth: 1, padding: 10, cornerRadius: 8, titleFont: { family: "'Hanken Grotesk'", weight: '700' }, bodyFont: { family: MONO } };
+}
+function mk(id, cfg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  cfg.options = cfg.options || {};
+  cfg.options.plugins = cfg.options.plugins || {};
+  cfg.options.plugins.tooltip = Object.assign(tooltip(), cfg.options.plugins.tooltip || {});
+  cfg.options.interaction = { mode: 'index', intersect: false };
+  _charts[id] = new Chart(el.getContext('2d'), cfg);
+}
+
+/* band(lower,upper) → two datasets that fill the 5-yr range */
+function band(dates, lower, upper) {
+  return [
+    { label: '5-yr low', data: lower, borderColor: 'transparent', pointRadius: 0, fill: false, tension: 0.35 },
+    { label: '5-yr range', data: upper, borderColor: 'transparent', backgroundColor: C.band, pointRadius: 0, fill: '-1', tension: 0.35 },
+  ];
+}
+const fmtK = v => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'K' : v);
+
+/* ---- US stock charts (crude / gasoline / distillate) ---- */
+function stockChart(id, d, yTitle, fmt) {
+  mk(id, {
+    type: 'line',
+    data: {
+      labels: DATA.stockDates,
+      datasets: [
+        ...band(DATA.stockDates, d.lower, d.upper),
+        { label: '5-yr avg', data: d.avg, borderColor: C.gold, borderDash: [5, 4], borderWidth: 1.5, tension: 0.35 },
+        { label: '1-yr ago', data: d.oneyr, borderColor: C.pink, borderWidth: 1.5, tension: 0.35 },
+        { label: 'Current', data: d.current, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2.6, tension: 0.35 },
+      ],
+    },
+    options: {
+      scales: {
+        x: axis(),
+        y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, callback: fmt || fmtK } }),
+      },
+      plugins: { legend: { labels: { filter: i => i.text !== '5-yr low' } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${Number(c.parsed.y).toLocaleString()}` } } },
+    },
+  });
+}
+
+/* ---- yearly seasonal line (band + 2025 + 2026 partial) ---- */
+function seasonalChart(id, d, yfmt, y2026Label) {
+  mk(id, {
+    type: 'line',
+    data: {
+      labels: DATA.yrLbls,
+      datasets: [
+        ...band(DATA.yrLbls, d.lower, d.upper),
+        { label: '2025', data: d.y2025, borderColor: C.pink, borderWidth: 1.6, tension: 0.3 },
+        { label: y2026Label || '2026', data: d.y2026, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2.6, tension: 0.3, spanGaps: false },
+      ],
+    },
+    options: {
+      scales: { x: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, maxTicksLimit: 7 } }), y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, callback: yfmt || (v => v) } }) },
+      plugins: { legend: { labels: { filter: i => i.text !== '5-yr low' } } },
+    },
+  });
+}
+
+/* ---- volume(bars) + weighted-avg-price(line) combo, with June/July split ---- */
+function comboChart(id, dates, s, splitAt, priceTitle) {
+  mk(id, {
+    data: {
+      labels: dates,
+      datasets: [
+        { type: 'bar', label: 'OX vol (m³)', data: s.oxVol, backgroundColor: C.gray, stack: 'v', yAxisID: 'y', order: 3, barPercentage: 0.9, categoryPercentage: 0.7 },
+        { type: 'bar', label: 'Modern vol (m³)', data: s.modVol, backgroundColor: C.teal, stack: 'v', yAxisID: 'y', order: 3, barPercentage: 0.9, categoryPercentage: 0.7 },
+        {
+          type: 'line', label: 'Wtd avg price (USD/bbl)', data: s.price, yAxisID: 'y1', order: 1,
+          borderWidth: 2.8, tension: 0.3, pointRadius: 3, pointBackgroundColor: ctx => (ctx.dataIndex >= splitAt ? C.coral : C.teal),
+          segment: { borderColor: ctx => (ctx.p1DataIndex >= splitAt ? C.coral : C.teal) }, borderColor: C.teal,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        x: axis({ ticks: { color: C.tick, font: { family: MONO, size: 9 }, maxTicksLimit: 12 } }),
+        y: axis({ position: 'left', title: { display: true, text: 'Volume (m³)', color: C.tick, font: { size: 10 } }, ticks: { color: C.tick, font: { family: MONO, size: 9 }, callback: fmtK } }),
+        y1: { position: 'right', grid: { drawOnChartArea: false }, border: { color: C.axis }, title: { display: true, text: priceTitle, color: C.tick, font: { size: 10 } }, ticks: { color: C.tick, font: { family: MONO, size: 9 }, callback: v => '$' + v } },
+      },
+      plugins: { legend: { labels: { padding: 10 } }, splitBg: { at: splitAt } },
+    },
+    plugins: [splitBgPlugin],
+  });
+}
+
+/* faint coral shade over the "July" region + label */
+const splitBgPlugin = {
+  id: 'splitBg',
+  beforeDatasetsDraw(chart, args, opts) {
+    if (!opts || opts.at == null) return;
+    const { ctx, chartArea: a, scales: { x } } = chart;
+    const xPos = x.getPixelForValue(opts.at) - (x.getPixelForValue(1) - x.getPixelForValue(0)) / 2;
+    ctx.save();
+    ctx.fillStyle = C.coralSoft;
+    ctx.fillRect(xPos, a.top, a.right - xPos, a.bottom - a.top);
+    ctx.fillStyle = C.teal; ctx.font = "700 11px 'Hanken Grotesk'";
+    ctx.fillText('JUNE', a.left + 8, a.top + 14);
+    ctx.fillStyle = C.coral; ctx.fillText('JULY', xPos + 8, a.top + 14);
+    ctx.restore();
+  },
+};
+
+/* ============================ INIT (lazy) ============================ */
+/* one builder per chart — each fires only when its canvas nears the viewport,
+   so initial page load isn't blocked building all 13 at once. */
+const BUILDERS = {
+  'cv-crude': () => stockChart('cv-crude', DATA.crudeStocks, 'Mbbl'),
+  'cv-gasoline': () => stockChart('cv-gasoline', DATA.gasoline, 'Mbbl'),
+  'cv-distillate': () => stockChart('cv-distillate', DATA.distillate, 'Mbbl'),
+
+  'cv-china': () => mk('cv-china', {
+    type: 'line',
+    data: { labels: DATA.chinaX, datasets: [{ label: 'Onshore crude inventory', data: DATA.chinaInv, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2.6, fill: true, tension: 0.4 }] },
+    options: { scales: { x: axis(), y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, callback: v => v.toLocaleString() } }) }, plugins: { legend: { display: false } } },
+  }),
+
+  'cv-teapot': () => mk('cv-teapot', {
+    type: 'line',
+    data: { labels: DATA.teapotX, datasets: [{ label: 'Imported crude refining margin (CNY/t)', data: DATA.teapot, borderColor: C.coral, backgroundColor: C.coralSoft, borderWidth: 2.2, fill: true, tension: 0.35 }] },
+    options: { scales: { x: axis(), y: axis({ grid: { color: ctx => (ctx.tick.value === 0 ? C.axis : C.grid) }, ticks: { color: C.tick, font: { family: MONO, size: 10 } } }) }, plugins: { legend: { display: false } } },
+  }),
+
+  'cv-cond': () => comboChart('cv-cond', DATA.tradeDays, DATA.cond, DATA.condSplit, 'C5 diff (USD/bbl)'),
+  'cv-wcs': () => comboChart('cv-wcs', DATA.tradeDays, DATA.wcs, DATA.wcsSplit, 'WCS diff (USD/bbl)'),
+
+  'cv-cogen': () => mk('cv-cogen', {
+    type: 'line',
+    data: { labels: DATA.cogenLbls, datasets: [{ label: 'Cogeneration output (MW) — representative', data: DATA.cogen, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2.4, fill: true, tension: 0.3 }] },
+    options: { scales: { x: axis(), y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, callback: v => v + ' MW' } }) }, plugins: { legend: { display: false } } },
+  }),
+
+  'cv-gdsr-storage': () => seasonalChart('cv-gdsr-storage', DATA.gdsrStorage, v => (v / 1000).toFixed(0) + 'K'),
+  'cv-ngtl': () => seasonalChart('cv-ngtl', DATA.ngtl, v => (v / 1000).toFixed(1) + 'K'),
+  'cv-netstorage': () => seasonalChart('cv-netstorage', DATA.netStorage, fmtK),
+
+  'cv-willow': () => mk('cv-willow', {
+    type: 'line',
+    data: {
+      labels: DATA.yrLbls,
+      datasets: [
+        { label: '5-yr upper', data: DATA.willow.upper, borderColor: C.slate, borderWidth: 1, pointRadius: 0.6, pointBackgroundColor: C.slate, showLine: false },
+        { label: '2026', data: DATA.willow.y2026, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2, tension: 0.25, fill: true },
+      ],
+    },
+    options: { scales: { x: axis(), y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 } }, min: 0 }) } },
+  }),
+
+  'cv-eia': () => mk('cv-eia', {
+    type: 'line',
+    data: {
+      labels: DATA.eiaLbls,
+      datasets: [
+        { label: '5-yr average', data: DATA.eia.avg, borderColor: C.slate, borderWidth: 1.6, tension: 0.4 },
+        { label: 'Lower 48', data: DATA.eia.cur, borderColor: C.teal, backgroundColor: C.tealSoft, borderWidth: 2.6, fill: false, tension: 0.4 },
+      ],
+    },
+    options: { scales: { x: axis(), y: axis({ ticks: { color: C.tick, font: { family: MONO, size: 10 }, callback: v => v.toLocaleString() }, title: { display: true, text: 'Bcf', color: C.tick, font: { size: 10 } } }) } },
+  }),
+};
+
+/* build one chart per animation frame so 13 charts never block as one long task */
+const _q = []; let _running = false;
+function _drain() {
+  if (!_q.length) { _running = false; return; }
+  const id = _q.shift();
+  if (BUILDERS[id] && !_charts[id]) { try { BUILDERS[id](); } catch (e) {} }
+  requestAnimationFrame(_drain);
+}
+function build(id) {
+  if (_charts[id] || _q.indexOf(id) !== -1) return;
+  _q.push(id);
+  if (!_running) { _running = true; requestAnimationFrame(_drain); }
+}
+
+function initCharts() {
+  const ids = Object.keys(BUILDERS);
+  if (!('IntersectionObserver' in window)) { ids.forEach(build); return; }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => { if (en.isIntersecting) { obs.unobserve(en.target); build(en.target.id); } });
+  }, { rootMargin: '400px 0px' });
+  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); else build(id); });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCharts);
+else initCharts();
+
+})();
+(function(){var b=document.body,t=document.getElementById("themeBtn");if(!t)return;t.addEventListener("click",function(){b.classList.toggle("theme-daylight");var l=b.classList.contains("theme-daylight");t.textContent=l?"◐":"◑";t.title=l?"Switch to midnight":"Switch to daylight";_ph();});})();
+function _ph(){parent.postMessage({cmbHeight:document.documentElement.scrollHeight},"*");}window.addEventListener("load",_ph);setTimeout(_ph,600);setTimeout(_ph,1600);setTimeout(_ph,3000);if(window.ResizeObserver)new ResizeObserver(_ph).observe(document.body);
+</script>
+</body></html>
